@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  // Ссылка на общую папку Google Drive. Пока пусто — кнопка в шапке не показывается.
-  var DRIVE_URL = '';
+  // Общая папка Google Drive со всеми материалами — кнопка в шапке.
+  var DRIVE_URL = 'https://drive.google.com/drive/folders/1Zu4VXWBRVyunOrrdM6W4xNSCn4OuGpn_';
 
   var VALERIIA = { telegram: 'https://t.me/agent_bali_baza', whatsapp: 'https://wa.me/6281139908903' };
 

@@ -28,6 +28,20 @@
     }
   };
 
+  // Единственное отличие в данных от agents.balibaza.com (просьба Валерии): срок лизхолда округлён.
+  // Если на сайте компании цифры изменятся, замена перестанет срабатывать и покажутся их новые значения.
+  var LEASE = [
+    [/26 лет 2–5 (месяцев|мес\.)/g, '26 лет'], [/26 years 2–5 months/g, '26 years'],
+    [/28 лет 7–10 (месяцев|мес\.)/g, '29 лет'], [/28 years 7–10 months/g, '29 years']
+  ];
+  function roundLease(text) {
+    return LEASE.reduce(function (result, rule) { return result.replace(rule[0], rule[1]); }, text);
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { roundLease: roundLease };
+    return;
+  }
+
   var root = document.documentElement;
   var lang = function () { return root.lang === 'ru' ? 'ru' : 'en'; };
   var t = function () { return TEXT[lang()]; };
@@ -138,7 +152,18 @@
     });
   }
 
+  function leaseTerms() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    var walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
+    for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+      var rounded = roundLease(node.nodeValue);
+      if (rounded !== node.nodeValue) node.nodeValue = rounded;
+    }
+  }
+
   function apply() {
+    leaseTerms();
     themeButton();
     header();
     footer();

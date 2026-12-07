@@ -67,3 +67,14 @@ test('page serves the upstream site, or the old hub when upstream is down, keepi
     }
   } finally { globalThis.fetch = realFetch; }
 });
+
+test('leasehold is shown rounded for Kedungu and The Heights only', () => {
+  const { roundLease } = require('../bb-ui.js');
+  assert.equal(roundLease('26 лет 2–5 мес.'), '26 лет');
+  assert.equal(roundLease('26 years 2–5 months'), '26 years');
+  assert.equal(roundLease('28 лет 7–10 мес.'), '29 лет');
+  assert.equal(roundLease('28 years 7–10 months'), '29 years');
+  assert.equal(roundLease('26 лет 2–5 месяцев на ключах во II квартале 2027, до 1 сентября 2053.'), '26 лет на ключах во II квартале 2027, до 1 сентября 2053.');
+  assert.equal(roundLease('28 years 7–10 months at Q2 2027 handover, until 15 February 2056.'), '29 years at Q2 2027 handover, until 15 February 2056.');
+  assert.equal(roundLease('35 лет после сдачи'), '35 лет после сдачи');
+});

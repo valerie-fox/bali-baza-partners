@@ -1,0 +1,61 @@
+/* Свои стили поверх зеркала agents.balibaza.com. */
+
+/* ---------- Кнопка темы ---------- */
+.bb-theme{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--white);margin-left:-14px}
+.bb-theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Контакты ---------- */
+.team-grid.bb-solo{grid-template-columns:1.35fr 1fr;align-items:stretch}
+.bb-solo .person-card{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.bb-solo .person-photo{max-height:360px}
+.bb-channel{display:flex;flex-direction:column;align-items:flex-start;padding:30px;border-radius:var(--radius);background:#4E5F52;color:#fff}
+.bb-channel .eyebrow{color:#d8e2d9;margin-bottom:14px}
+.bb-channel h2{font-size:32px;margin-bottom:12px}
+.bb-channel-body{font-size:13px;color:#eef0eb;max-width:340px}
+.bb-channel-handle{font-size:20px;font-weight:500;margin:auto 0 16px;padding-top:26px}
+.bb-channel .button-paper{background:#F7F6F5;color:#222224}
+.bb-channel-other{margin-top:18px;font-size:12px;color:#d8e2d9;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Подвал ---------- */
+.bb-foot{display:flex;gap:22px;margin-left:auto}
+.bb-foot .footer-link{margin-left:0}
+.bb-foot~.footer-link{margin-left:0}
+
+@media(max-width:1100px){
+  .bb-theme{margin-left:-6px}
+  .site-footer{flex-wrap:wrap}
+}
+@media(max-width:800px){
+  .bb-theme{width:48px;height:48px;margin-left:0}
+  .team-grid.bb-solo{grid-template-columns:1fr}
+  .bb-foot{margin-left:0;flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .bb-solo .person-card{grid-template-columns:1fr}
+  .header-inner{gap:6px}
+  .brand-divider,.brand-caption{display:none}
+}
+
+/* ---------- Тёмная тема ---------- */
+@media screen{
+  :root[data-theme=dark]{--paper:#131412;--white:#1d1f1c;--ink:#edece7;--muted:#a3a8a0;--olive:#566b5b;--sage:#27302a;--line:#31342f;--accent:#a9c7af;color-scheme:dark}
+  [data-theme=dark] :focus-visible{outline-color:var(--accent)}
+  [data-theme=dark] .brand img{filter:invert(1) brightness(.95);mix-blend-mode:screen}
+  [data-theme=dark] .brand-divider{background:#40433d}
+  [data-theme=dark] .language-switch button[aria-pressed=true],[data-theme=dark] .skip-link{color:#131412}
+  [data-theme=dark] .button-ink:hover{background:#6a826f}
+  [data-theme=dark] .status-badge{color:#cfe0d2}
+
+  /* оливковый как цвет текста на тёмном не читается — отдельный светлый акцент */
+  [data-theme=dark] :is(.heading-titles .eyebrow,.card-location,.detail-heading .eyebrow,.detail-resources>.eyebrow,.general-library>.eyebrow,.section-intro .eyebrow,.person-body .eyebrow,.row-number,.catalogue-price,.resource-icon,.portfolio-roi,.timeline-year),
+  [data-theme=dark] :is(.text-link,.resource-link):hover{color:var(--accent)}
+  [data-theme=dark] :is(.company-story-text,.process-list,.history-section) :is(.eyebrow,.row-number,.timeline-year){color:#e4ebe5}
+
+  [data-theme=dark] :is(.button-outline,.text-link,.language-badge,.presentation-block){border-color:#454a43}
+  [data-theme=dark] :is(.project-facts>div,.related-projects,.site-footer){border-color:#31342f}
+  [data-theme=dark] :is(.timeline li,.registration-panel .editorial-list li){border-color:#3d4a40}
+  [data-theme=dark] .history-section{background:#2c3a30}
+  [data-theme=dark] .gallery-dialog{background:#0c0d0c;color:#edece7}
+  [data-theme=dark] .gallery-dialog .button-paper{background:#262924}
+  [data-theme=dark] .bb-channel{background:#2c3a30}
+}

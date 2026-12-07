@@ -1,9 +1,14 @@
 // Главная страница: берётся с agents.balibaza.com в момент захода, поэтому изменения там видны здесь сразу.
 const SOURCE = 'https://agents.balibaza.com/';
-const TAG = '<script src="/bb.js"></script>\n';
+// Тёмная тема включена по умолчанию; ставится до отрисовки, чтобы страница не мигала белым.
+const HEAD = `<link rel="stylesheet" href="/bb.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bb-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+`;
+const TAG = '<script src="/bb.js"></script>\n<script src="/bb-ui.js"></script>\n';
 
 function inject(html) {
-  return html.includes('</body>') ? html.replace('</body>', TAG + '</body>') : html + TAG;
+  const withHead = html.includes('</head>') ? html.replace('</head>', HEAD + '</head>') : HEAD + html;
+  return withHead.includes('</body>') ? withHead.replace('</body>', TAG + '</body>') : withHead + TAG;
 }
 
 module.exports = async function page(req, res) {

@@ -37,6 +37,8 @@
   function linkLabel(url, project, text, materials) {
     if (/wa\.me|whatsapp/i.test(url)) return 'Написал(а) в WhatsApp';
     if (/t\.me\/(agent_bali_baza|\+)/i.test(url)) return 'Написал(а) в Telegram';
+    if (/t\.me\/balibaza(partners|agents)/i.test(url)) return 'Открыл(а) Telegram-канал';
+    if (/\/\/drive\.google\.com\//.test(url) && text === 'Google Drive ↗') return 'Открыл(а) все материалы на Google Drive';
     var found = findResource(url, project, materials);
     if (found) return withProject(found.project === 'general' ? project : found.project, found.label);
     return withProject(project, text || url);
@@ -123,7 +125,8 @@
       return;
     }
 
-    if (node.dataset.language) track('Переключил(а) язык: ' + node.dataset.language.toUpperCase(), 'general');
+    if (node.classList.contains('bb-theme')) track('Тема: ' + (document.documentElement.dataset.theme === 'dark' ? 'светлая' : 'тёмная'), 'general');
+    else if (node.dataset.language) track('Переключил(а) язык: ' + node.dataset.language.toUpperCase(), 'general');
     else if (node.classList.contains('gallery-tile')) track(withProject(project, 'Смотрел(а) фото'), project);
     else if (node.dataset.test === 'copy-registration') track('Скопировал(а) условия фиксации клиента', 'general');
     else if (node.classList.contains('ny-jump')) track('Новогодние офферы: ' + visibleText(node), 'general');

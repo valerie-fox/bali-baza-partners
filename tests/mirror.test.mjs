@@ -26,6 +26,7 @@ test('click labels are Russian and name the project', () => {
   assert.equal(bb.linkLabel('https://drive.google.com/general', 'general', 'Company presentation', materials), 'Презентация компании');
   assert.equal(bb.linkLabel('https://wa.me/6281139908903', 'general', 'WhatsApp', materials), 'Написал(а) в WhatsApp');
   assert.equal(bb.linkLabel('https://t.me/agent_bali_baza', 'general', 'Telegram', materials), 'Написал(а) в Telegram');
+  assert.equal(bb.linkLabel('https://t.me/balibazaagents', 'general', 'Join', materials), 'Открыл(а) Telegram-канал');
   assert.equal(bb.linkLabel('https://example.com/a', 'origins', 'Something new', materials), 'Origins · Something new');
 });
 
@@ -36,8 +37,11 @@ test('page views are described from the address', () => {
   assert.equal(bb.viewOf(''), null);
 });
 
-test('the tracking script is injected once before </body>', () => {
-  assert.equal(page.inject('<body><p></p></body>'), '<body><p></p><script src="/bb.js"></script>\n</body>');
+test('own styles, dark default and scripts are injected once', () => {
+  const html = page.inject('<head><title>x</title></head><body><p></p></body>');
+  assert.match(html, /bb\.css[\s\S]*dataset\.theme[\s\S]*<\/head>/);
+  assert.match(html, /<p><\/p><script src="\/bb\.js"><\/script>\n<script src="\/bb-ui\.js"><\/script>\n<\/body>/);
+  assert.equal(html.match(/bb-ui\.js/g).length, 1);
   assert.match(page.inject('<p>no body tag</p>'), /bb\.js/);
 });
 

@@ -36,30 +36,48 @@
   .brand-divider,.brand-caption{display:none}
 }
 
-/* ---------- Тёмная тема: палитра прежнего хаба (/old/) — нейтральный графит и оранжевый ---------- */
+/* ---------- Шрифт прежнего хаба: Archivo (латиница и цифры), русский — системный, как было ---------- */
+html:root{font-family:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html body,html button,html input{font-family:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html h1,html h2,html h3{letter-spacing:-.025em}
+
+/* высота строки задана явно: иначе она зависит от того, каким из двух шрифтов набрано, и ряды «пляшут» */
+.company-stats dd{line-height:1.2}
+/* кнопки карточек в одном ряду всегда на одной высоте */
+.project-card{display:flex;flex-direction:column}.project-card .card-body{flex:1;display:flex;flex-direction:column;align-items:stretch}.project-card .card-actions{margin-top:auto}
+@media(min-width:801px) and (max-width:900px){.card-actions .button{min-height:60px}}
+.company-stats dt,.footer-link,.footer-brand,.site-footer p{line-height:18px}
+@media(max-width:360px){.card-actions{flex-wrap:wrap}.card-actions .button{flex:1 1 auto}}
+
+/* ---------- Цвета: тёмная — прежний хаб, светлая — как в приложении продаж (АББ) ---------- */
 @media screen{
-  :root[data-theme=dark]{--paper:#131315;--white:#232326;--ink:#f5f5f7;--muted:#b1b1ba;--olive:#ff542f;--sage:#2d2d31;--line:#3b3b40;--accent:#ff542f;--accent-ink:#20100b;color-scheme:dark}
-  [data-theme=dark] :focus-visible{outline-color:var(--accent)}
+  :root[data-theme=dark]{--paper:#131315;--white:#232326;--ink:#f5f5f7;--muted:#b1b1ba;--olive:#ff542f;--sage:#2d2d31;--line:#3b3b40;--accent:#ff542f;--accent-text:#ff542f;--accent-ink:#20100b;--accent-hover:#ff7452;--hover:#323236;--edge:#4a4a50;--soft:#d1d1d7;color-scheme:dark}
+  :root[data-theme=light]{--paper:#d8d8d8;--white:#f5f5f5;--ink:#252525;--muted:#555555;--olive:#df3014;--sage:#e6e6e6;--line:#d7d7d7;--accent:#df3014;--accent-text:#c12d15;--accent-ink:#ffffff;--accent-hover:#c12d15;--hover:#dedede;--edge:#bdbdbd;--soft:#414141;color-scheme:light}
+
+  [data-theme] :focus-visible{outline-color:var(--accent)}
   [data-theme=dark] .brand img{filter:invert(1) contrast(1.2);mix-blend-mode:screen}
-  [data-theme=dark] .brand-divider{background:#3b3b40}
+  [data-theme=light] .brand img{filter:contrast(1.2);mix-blend-mode:multiply}
+  [data-theme] .brand-divider{background:var(--edge)}
 
-  /* всё оранжевое — с тёмной подписью, как раньше */
-  [data-theme=dark] :is(.main-nav a[aria-current=page],.language-switch button[aria-pressed=true],.button-ink,.skip-link,.referral-panel .button,.bb-channel .button){background:var(--accent);color:var(--accent-ink)}
-  [data-theme=dark] :is(.button-ink,.referral-panel .button,.bb-channel .button):hover{background:#ff7452;color:var(--accent-ink)}
-  [data-theme=dark] .button-ink .resource-icon{color:var(--accent-ink)}
-  [data-theme=dark] .main-nav a:hover:not([aria-current]),[data-theme=dark] :is(.button-outline,.button-paper):hover{background:#323236}
-  [data-theme=dark] .status-badge{background:#323236;color:#e4e4e9}
+  [data-theme] :is(.main-nav a[aria-current=page],.language-switch button[aria-pressed=true],.button-ink,.skip-link,.referral-panel .button,.bb-channel .button){background:var(--accent);color:var(--accent-ink)}
+  [data-theme] :is(.button-ink,.referral-panel .button,.bb-channel .button):hover{background:var(--accent-hover);color:var(--accent-ink)}
+  [data-theme] .button-ink .resource-icon{color:var(--accent-ink)}
+  [data-theme] .main-nav a:hover:not([aria-current]),[data-theme] :is(.button-outline,.button-paper):hover{background:var(--hover)}
+  [data-theme] .status-badge{background:var(--sage);color:var(--ink)}
 
-  /* крупные блоки остаются графитовыми, оранжевый только на акцентах */
-  [data-theme=dark] :is(.partnership-bento .referral-panel,.company-story-text,.history-section,.bb-channel){background:#2d2d31;color:var(--ink)}
-  [data-theme=dark] :is(.referral-rate,.heading-titles .eyebrow,.card-location,.detail-heading .eyebrow,.detail-resources>.eyebrow,.general-library>.eyebrow,.section-intro .eyebrow,.person-body .eyebrow,.referral-panel .eyebrow,.company-story-text .eyebrow,.history-section .eyebrow,.bb-channel .eyebrow,.row-number,.catalogue-price,.resource-icon:not(.button-ink .resource-icon),.portfolio-roi,.timeline-year),
-  [data-theme=dark] :is(.text-link,.resource-link):hover{color:var(--accent)}
-  [data-theme=dark] :is(.company-story-text .lead,.process-list p,.history-section p,.history-section .source-note,.bb-channel-body,.bb-channel-other){color:#d1d1d7}
+  /* крупные блоки нейтральные, цвет только на акцентах */
+  [data-theme] :is(.partnership-bento .referral-panel,.company-story-text,.history-section,.bb-channel){background:var(--sage);color:var(--ink)}
+  [data-theme=light] :is(.partnership-bento .referral-panel,.company-story-text,.history-section,.bb-channel){background:var(--white)}
+  [data-theme] :is(.history-section h2,.history-section .timeline-year){color:var(--ink)}
+  [data-theme] :is(.referral-rate,.heading-titles .eyebrow,.card-location,.detail-heading .eyebrow,.detail-resources>.eyebrow,.general-library>.eyebrow,.section-intro .eyebrow,.person-body .eyebrow,.referral-panel .eyebrow,.company-story-text .eyebrow,.history-section .eyebrow,.bb-channel .eyebrow,.row-number,.catalogue-price,.resource-icon:not(.button-ink .resource-icon),.portfolio-roi),
+  [data-theme] :is(.text-link,.resource-link):hover{color:var(--accent-text)}
+  [data-theme] :is(.company-story-text .lead,.process-list p,.history-section p,.history-section .source-note,.history-section .timeline p,.bb-channel-body,.bb-channel-other){color:var(--soft)}
 
-  [data-theme=dark] :is(.button-outline,.text-link,.language-badge,.presentation-block){border-color:#4a4a50}
-  [data-theme=dark] :is(.project-facts>div,.related-projects,.site-footer,.process-list li,.history-section .timeline li,.timeline li,.registration-panel .editorial-list li){border-color:#3b3b40}
+  [data-theme] :is(.button-outline,.text-link,.language-badge,.presentation-block){border-color:var(--edge)}
+  [data-theme] :is(.project-facts>div,.related-projects,.site-footer,.process-list li,.history-section .timeline li,.timeline li,.registration-panel .editorial-list li){border-color:var(--edge)}
   [data-theme=dark] .gallery-dialog{background:#0e0e10;color:#f5f5f7}
   [data-theme=dark] .gallery-dialog .button-paper{background:#2d2d31}
+  [data-theme=light] .gallery-dialog{background:#252525;color:#f5f5f5}
 }
 
 /* ---------- Кнопка Google Drive в шапке ---------- */

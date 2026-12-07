@@ -1,7 +1,9 @@
 // Главная страница: берётся с agents.balibaza.com в момент захода, поэтому изменения там видны здесь сразу.
 const SOURCE = 'https://agents.balibaza.com/';
 // Тёмная тема включена по умолчанию; ставится до отрисовки, чтобы страница не мигала белым.
-const HEAD = `<link rel="stylesheet" href="/bb.css">
+const HEAD = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/bb.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('bb-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 `;
 const TAG = '<script src="/bb.js"></script>\n<script src="/bb-ui.js"></script>\n';
